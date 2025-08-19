@@ -1,9 +1,5 @@
-.venv/
-env/
-venv/
-
+.venv
 .env
-*.env
 
 /auth/.env
 /gateway/.env
@@ -11,4 +7,3 @@ venv/
 /student_service/.env
 
 __pycache__/
-*.py[cod]
