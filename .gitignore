@@ -1,9 +1,14 @@
-.venv
+.venv/
+env/
+venv/
 
 .env
+*.env
+
 /auth/.env
 /gateway/.env
 /notification_service/.env
 /student_service/.env
 
 __pycache__/
+*.py[cod]
