@@ -1,0 +1,9 @@
+.venv
+
+/.env
+/auth/.env
+/gateway/.env
+/notification_service/.env
+/student_service/.env
+
+__pycache__/

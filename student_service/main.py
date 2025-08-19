@@ -5,9 +5,7 @@ import json
 from dotenv import load_dotenv
 from utils import StudentService
 
-load_dotenv()
-# RABBITMQ_URL = os.environ.get("RABBITMQ_URL")
-# connection = pika.BlockingConnection(pika.ConnectionParameters(host=RABBITMQ_URL))
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"))
 
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL")
 parsed_url = urlparse(RABBITMQ_URL)

@@ -5,7 +5,7 @@ import os
 from dotenv import load_dotenv
 from fastapi.security import OAuth2PasswordBearer
 from starlette.middleware.cors import CORSMiddleware
-from .schemas import UserRegisteration, GenerateOtp, VerifyOtp
+from schemas import UserRegisteration, GenerateOtp, VerifyOtp
 
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"))
 app = FastAPI()

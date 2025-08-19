@@ -5,17 +5,17 @@ from urllib.parse import urlparse
 import pika
 from sqlalchemy import orm
 from passlib import hash
-from .database import SessionLocal
-from .schemas import UserCreate
+from database import SessionLocal
+from schemas import UserCreate
 from email_validator import validate_email, EmailNotValidError
 from fastapi import HTTPException, Depends
 from fastapi.security import OAuth2PasswordBearer
-from .models import User
+from models import User
 from dotenv import load_dotenv
 import os
 import jwt
-from .models import User as UserORM
-from .schemas import User as UserSchema
+from models import User as UserORM
+from schemas import User as UserSchema
 
 load_dotenv()
 JWT_SECRET = os.environ.get('JWT_SECRET')

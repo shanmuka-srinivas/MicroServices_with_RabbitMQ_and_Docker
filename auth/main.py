@@ -1,15 +1,16 @@
 import os
 from urllib.parse import urlparse
 import pika
+from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from .models import User
-from .database import SessionLocal, Base, engine
+from models import User
+from database import SessionLocal, Base, engine
 from fastapi import FastAPI, Form, Depends, HTTPException
 import logging
-from .schemas import User as UserSchema, GenerateOtp, VerifyOtp
-from .schemas import UserCreate
+from schemas import User as UserSchema, GenerateOtp, VerifyOtp
+from schemas import UserCreate
 from sqlalchemy import orm
-from .service import get_user_by_email, create_user_in_db, get_current_user, create_token, authenticate_user, \
+from service import get_user_by_email, create_user_in_db, get_current_user, create_token, authenticate_user, \
     generate_otp, send_otp
 
 
@@ -25,8 +26,7 @@ app = FastAPI()
 logging.basicConfig(level=logging.INFO)
 Base.metadata.create_all(engine)
 
-# RABBITMQ_URL = os.environ.get("RABBITMQ_URL")
-# connection = pika.BlockingConnection(pika.ConnectionParameters(host=RABBITMQ_URL))
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"))
 
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL")
 parsed_url = urlparse(RABBITMQ_URL)

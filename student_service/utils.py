@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 import jwt
 import fastapi as _fastapi
 from fastapi.security import OAuth2PasswordBearer
-from jwt.exceptions import InvalidTokenError
+# from jwt.exceptions import InvalidTokenError
 from fastapi import HTTPException
 
 
@@ -35,6 +35,7 @@ class StudentService:
 
 
 async def jwt_validation(token: str = _fastapi.Depends(oauth2_scheme)):
+    from jwt import InvalidTokenError
     try:
         payload = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
         return payload

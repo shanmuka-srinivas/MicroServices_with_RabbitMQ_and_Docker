@@ -6,7 +6,7 @@ import email_service
 from dotenv import load_dotenv
 
 # Load environment variables
-load_dotenv()
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"))
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL")
 
 def main():

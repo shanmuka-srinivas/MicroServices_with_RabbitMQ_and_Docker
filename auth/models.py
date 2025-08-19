@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Float, Boolean
-from .database import Base
+from database import Base
 from sqlalchemy import orm
 from datetime import datetime
 from passlib import hash
