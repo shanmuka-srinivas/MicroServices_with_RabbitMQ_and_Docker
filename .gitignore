@@ -1,6 +1,6 @@
 .venv
 
-/.env
+.env
 /auth/.env
 /gateway/.env
 /notification_service/.env
